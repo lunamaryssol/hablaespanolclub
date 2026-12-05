@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Tema 099 · ¿Más dinero o más tiempo libre? | Habla Español Club</title>
+<link rel="preload" href="/MARCA/fuentes/LeagueSpartan-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/MARCA/fuentes/GochiHand-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:League;src:url('/MARCA/fuentes/LeagueSpartan-VariableFont_wght.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:Gochi;src:url('/MARCA/fuentes/GochiHand-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+:root{--blue:#003893;--yellow:#FCD116;--red:#CE1126;--ink:#000;--muted:#5e6470;--line:#dce3ed;--font:League,Arial,sans-serif;--hand:Gochi,cursive}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:#fff;color:var(--ink);font-family:var(--font)}
+body{overflow:hidden}
+button,input,textarea{font:inherit}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.app{height:100dvh;min-height:100dvh;position:relative;overflow:hidden;background:#fff}
+.head{position:fixed;z-index:30;top:0;left:0;right:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,3vw,34px);border-bottom:1px solid #e9edf3;background:rgba(255,255,255,.98);color:var(--blue);transition:transform .22s ease,opacity .22s ease}
+.head.is-hidden{transform:translateY(-105%);opacity:0;pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;font-weight:650;letter-spacing:.035em;font-size:13px}
+.brand img{width:42px;height:42px;object-fit:contain;flex:none}
+.brand em{display:block;font:15px var(--hand);font-style:normal;letter-spacing:0;color:var(--blue);margin-top:1px}
+.pillar{font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;text-align:right}
+.stage{position:absolute;inset:0;min-height:0}
+.slide{display:none;position:absolute;inset:0;width:100%;height:100%;min-height:100dvh;padding:clamp(88px,11vh,112px) clamp(28px,7.2vw,112px) 82px;background:#fff;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;align-items:flex-start;justify-content:center;flex-direction:column;gap:0}
+.slide.active{display:flex}
+.slide-inner{width:100%;max-width:1240px;margin:0 auto;position:relative}
+.kicker{font:clamp(15px,1.35vw,19px) var(--hand);color:var(--blue);margin:0 0 9px}
+h1,h2,h3,p{overflow-wrap:break-word}
+h1{font-size:clamp(42px,5.8vw,76px);line-height:.99;letter-spacing:-.035em;color:var(--blue);font-weight:700;margin:0 0 18px;max-width:900px}
+h1 span{color:var(--ink)}
+h2{font-size:clamp(31px,4.1vw,54px);line-height:1.02;letter-spacing:-.025em;color:var(--blue);font-weight:680;margin:0 0 16px;max-width:1050px}
+h3{font-size:clamp(19px,2vw,25px);line-height:1.1;color:var(--blue);font-weight:650;margin:0 0 8px}
+p,li{font-size:clamp(17px,1.55vw,21px);line-height:1.35;margin:0 0 12px}
+.lead{font-size:clamp(20px,2vw,27px);line-height:1.27;max-width:900px}
+.small{font-size:clamp(13px,1.05vw,15px);line-height:1.35;color:var(--muted)}
+.micro{font-size:12px;line-height:1.3;color:var(--muted)}
+.redline{width:100%;max-width:190px;height:4px;border-radius:8px;background:var(--red);margin:0 0 18px;transform:rotate(-1deg)}
+.yellowline{width:68px;height:4px;background:var(--yellow);border-radius:8px;margin:8px 0 13px;transform:rotate(2deg)}
+.cover{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center;gap:3vw}
+.cover-copy{position:relative;z-index:2}
+.cover-art{width:100%;max-width:510px;justify-self:end}
+.cover-art svg{display:block;width:100%;height:auto;overflow:visible}
+.cover-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pill{display:inline-flex;align-items:center;border-bottom:2px solid var(--yellow);padding:6px 2px 5px;color:var(--blue);font-size:13px;font-weight:650;letter-spacing:.045em}
+.cover-sign{font:20px var(--hand);color:var(--blue);margin-top:28px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3.2vw,44px);align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,22px);align-items:stretch}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.choice-card,.profile,.reading,.note-card,.benefit,.policy,.prompt-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:clamp(13px,1.6vw,20px);min-width:0}
+.choice-card{border-top:3px solid var(--yellow)}
+.choice-card .label,.profile .label,.policy .label,.note-card .label{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.choice-card h3{font-size:clamp(20px,2.2vw,27px)}
+.choice-card p:last-child,.profile p:last-child,.policy p:last-child,.note-card p:last-child{margin-bottom:0}
+.callout{border-left:4px solid var(--red);padding:12px 16px;margin:14px 0;background:#fff}
+.callout p:last-child{margin-bottom:0}
+.frame{border:1px solid #cfd8e6;border-radius:12px;padding:13px 16px;margin:12px 0;background:#fff}
+.phrases{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin-top:14px}
+.phrase{font-size:clamp(17px,1.8vw,23px);font-weight:650;color:var(--blue);padding:8px 0;border-bottom:2px solid var(--yellow)}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+.level{border-top:2px solid var(--blue);padding:9px 10px 0}
+.level b{display:block;color:var(--blue);font-size:12px;letter-spacing:.07em;margin-bottom:5px}
+.level p{font-size:clamp(14px,1.2vw,16px);line-height:1.32;margin:0}
+.art{position:absolute;right:0;top:-7px;width:clamp(76px,10vw,128px);height:auto;pointer-events:none}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+.art-large{position:relative;width:100%;max-width:330px;margin:8px auto 0}
+.art-large svg{width:100%;height:auto;display:block}
+.video-layout{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.video-frame{width:min(100%,300px);aspect-ratio:9/16;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.video-frame iframe{width:100%;height:100%;border:0;display:block}
+.video-copy{max-width:650px}
+.video-link{display:inline-block;margin-top:9px;font-size:14px;font-weight:650}
+.task-list{padding-left:1.25em;margin:8px 0 0}
+.task-list li{padding-left:4px;margin-bottom:10px}
+.rule{font-size:14px;color:var(--muted);margin-top:10px}
+.budget-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.budget-option{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;cursor:pointer;min-height:114px}
+.budget-option:hover{border-color:var(--blue)}
+.budget-option input{width:18px;height:18px;accent-color:var(--blue);flex:none;margin:2px 0 0}
+.budget-option strong{display:block;color:var(--blue);font-size:16px;line-height:1.2;margin-bottom:5px}
+.budget-option small{display:block;color:var(--muted);font-size:13px;line-height:1.28}
+.cost{display:inline-block;color:#000;font-size:12px;font-weight:700;border-bottom:2px solid var(--yellow);padding-bottom:2px;margin-top:6px}
+.budget-status{margin-top:13px;padding:11px 14px;border-left:4px solid var(--blue);background:#fff;font-size:16px;line-height:1.35}
+.budget-status strong{color:var(--blue)}
+.action-btn{border:0;border-radius:22px;padding:10px 17px;background:var(--yellow);color:#000;font-weight:700;cursor:pointer;margin:8px 8px 0 0}
+.action-btn.secondary{background:#fff;border:1px solid var(--blue);color:var(--blue)}
+.action-btn:focus-visible,.choice:focus-visible,.budget-option:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.budget-option:has(input:checked){border-color:var(--blue);background:#fffdf3}
+.budget-option:has(input:disabled){opacity:.55}
+.reading{border:0;border-left:4px solid var(--yellow);padding:0 0 0 18px;border-radius:0}
+.reading p{font-size:clamp(16px,1.45vw,19px);line-height:1.38;margin-bottom:11px}
+.profile{border-top:3px solid var(--blue)}
+.profile .label{font-size:13px}
+.profile p{font-size:clamp(15px,1.3vw,18px);line-height:1.32}
+.policy{border-left:4px solid var(--red)}
+.policy p{font-size:clamp(16px,1.4vw,19px)}
+.detective-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.detective-options button{border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px;text-align:left;font-size:15px;line-height:1.3;cursor:pointer}
+.detective-options button[aria-pressed=true]{border-color:var(--blue);background:#fffdf2}
+.reveal{min-height:68px;border-left:4px solid var(--yellow);padding:12px 15px;margin-top:12px;font-size:16px;line-height:1.35}
+textarea{display:block;width:100%;min-height:170px;border:1px solid #bfcadd;border-radius:12px;padding:14px 15px;font:17px/1.4 League,Arial,sans-serif;resize:vertical;background:#fff;color:#000}
+textarea:focus{outline:3px solid #00389322;border-color:var(--blue)}
+.word-count{font-size:13px;color:var(--muted);margin-top:7px}
+.vote-row{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.vote-row button{border:1px solid #cbd5e2;background:#fff;border-radius:12px;padding:15px 18px;min-width:150px;text-align:left;font-size:18px;font-weight:650;color:var(--blue);cursor:pointer}
+.vote-row button[aria-pressed=true]{border:2px solid var(--blue);background:#fffbea}
+.vote-result{border-left:4px solid var(--red);padding:12px 15px;min-height:55px;margin-top:10px}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:10px;border-top:1px solid #edf0f4;color:var(--blue);font-size:11px;letter-spacing:.04em}
+.footer a{font-size:11px;white-space:nowrap}
+.controls{position:fixed;z-index:40;bottom:11px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:24px;background:rgba(255,255,255,.98);border:1px solid #e9edf3;box-shadow:0 2px 14px #001b4418;max-width:calc(100vw - 20px)}
+.controls button{border:0;border-radius:18px;padding:6px 11px;min-height:31px;background:#f0f3f8;color:var(--blue);font:650 13px League,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.controls .next{background:var(--yellow);color:#000}
+.controls button:disabled{opacity:.35;cursor:default}
+.count{min-width:48px;text-align:center;font-size:12px;color:#555;font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;scroll-behavior:smooth}
+.app{height:auto;min-height:100dvh;overflow:visible}
+.head{position:sticky;top:0;height:50px;padding:0 10px}
+.brand{font-size:11px;gap:7px}.brand img{width:34px;height:34px}.brand em{font-size:12px}
+.pillar{font-size:9px;max-width:42%;line-height:1.2}
+.stage{position:static;display:block}
+.slide,.slide.active{display:flex;position:relative;inset:auto;width:100%;height:auto;min-height:72vh;padding:30px 20px 36px;border-bottom:7px solid #f2f5f9;overflow:visible;justify-content:center;scroll-margin-top:50px}
+.slide-inner{max-width:100%}
+.cover{display:grid!important;grid-template-columns:1fr;gap:14px;min-height:calc(100svh - 50px)}
+.cover-art{max-width:320px;justify-self:center}
+h1{font-size:clamp(39px,10vw,54px)}h2{font-size:clamp(29px,8vw,40px)}h3{font-size:20px}
+p,li{font-size:17px;line-height:1.4}
+.lead{font-size:20px}
+.two,.three,.four,.levels,.budget-grid,.video-layout,.detective-options{grid-template-columns:1fr;gap:12px}
+.phrases{grid-template-columns:1fr;gap:4px}
+.art{width:78px;top:-4px;right:0}
+.video-frame{width:min(100%,270px)}
+.budget-option{min-height:0}
+.footer{position:static;margin-top:22px;font-size:10px;align-items:flex-start}
+.footer a{font-size:10px}
+.controls{display:none}
+textarea{min-height:160px}
+.vote-row button{flex:1 1 100%;min-width:0}
+}
+@media(min-width:761px) and (max-height:720px){
+.slide{padding-top:76px;padding-bottom:72px}
+h1{font-size:clamp(38px,5vw,64px)}
+h2{font-size:clamp(29px,3.7vw,45px)}
+p,li{font-size:clamp(16px,1.35vw,19px)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="head">
+  <div class="brand"><img src="/MARCA/logotipo-original.png" alt="Habla Español Club"><div>HABLA ESPAÑOL CLUB<em>UNIDOS POR EL ESPAÑOL</em></div></div>
+  <div class="pillar">OPINIONES Y DEBATES</div>
+</header>
+<main class="stage" id="stage">
+
+<section class="slide cover active" data-activity="0">
+  <div class="cover-copy">
+    <p class="kicker">TEMA 099 · B1–C1</p>
+    <h1>¿Más dinero <span>o más tiempo libre?</span></h1>
+    <div class="redline"></div>
+    <p class="lead">¿Qué estás dispuesto a cambiar para conseguir lo que más valoras?</p>
+    <div class="cover-meta"><span class="pill">9 ACTIVIDADES</span><span class="pill">90 MINUTOS</span><span class="pill">CONVERSACIÓN Y DEBATE</span></div>
+    <p class="cover-sign">Practica, conversa y gana confianza.</p>
+  </div>
+  <div class="cover-art" aria-label="Ilustración original de Marysol y Fernando conversando sobre el tiempo y el dinero">
+    <svg viewBox="0 0 560 390" role="img" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 112Q31 77 65 74H183Q218 75 220 110V143Q217 174 185 174H132L101 199 106 174H65Q32 171 30 143Z"/>
+        <path d="M335 78Q339 48 371 48H482Q514 49 517 81V111Q514 141 483 142H444L417 165 421 142H370Q338 139 335 111Z"/>
+        <path d="M65 126q13-12 27 0m20 0q13-12 27 0m20 0q13-12 27 0"/>
+        <path d="M370 98q12-11 24 0m16 0q12-11 24 0m16 0q12-11 24 0"/>
+        <path d="M84 344Q91 281 135 265 179 250 213 284L235 344"/>
+        <path d="M347 344Q354 279 400 264 447 251 480 287L503 344"/>
+        <path d="M116 224Q104 184 123 148 143 112 182 120 216 126 224 164 233 206 204 233 169 256 139 238Z"/>
+        <path d="M357 220Q344 181 362 146 382 111 421 120 456 126 464 165 472 207 442 233 408 255 378 237Z"/>
+        <path d="M123 160Q116 116 159 102 186 94 211 116 229 132 224 157 209 144 195 129 175 147 148 145 137 144 123 160Z" fill="#000"/>
+        <path d="M127 118Q115 88 145 67 170 49 196 67 221 86 204 115 188 136 159 126Z" fill="#000"/>
+        <path d="M356 153Q349 117 380 101 410 83 442 102 469 119 460 154 447 134 432 131 420 145 401 139 380 151 356 153Z" fill="#000"/>
+        <path d="M365 112q-8-17 8-24m13 12q-7-19 10-27m9 27q-1-20 18-24m7 26q6-17 24-14m-86 21q-16-12-25 2m105-5q15-13 25 0" fill="none"/>
+        <path d="M146 180q8-7 17 0m26 0q8-7 17 0m-43 17 8 11 7-2m-20 17q17 13 33-1"/>
+        <path d="M383 178q8-7 17 0m25 0q8-7 17 0m-43 18 8 11 7-2m-19 17q17 13 33-1"/>
+        <path d="M128 240Q112 257 105 283m99-43q18 17 27 41m149-42q-17 18-22 42m91-42q18 15 26 42"/>
+        <path d="M241 344q-2-43 21-60 23-16 46 0 22 18 21 60"/>
+        <path d="M256 292q20 12 41 0m-36 14q17 12 32 0"/>
+        <path d="M270 259q-7-18 8-31 13-12 28 0 13 14 5 31"/>
+        <path d="M273 228q8-8 15-2m12-1q7-6 13 2"/>
+        <path d="M289 235l-3 9 7 2m-13 8q10 8 20-1"/>
+        <path d="M306 291q14 0 25 14l20 26m-106-33q-13 7-21 25"/>
+        <path d="M224 331q-5-16-19-18m19 18q12-10 23-9"/>
+        <path d="M477 287q16-13 28-6l13 14m-23 3 17 15m-22-4 15 14"/>
+      </g>
+      <g fill="none" stroke="#FCD116" stroke-width="6" stroke-linecap="round">
+        <path d="M151 225q-9 14 2 24 12 8 21-4 8-13-5-22"/>
+        <path d="M399 249q-10 14 1 24 12 8 21-4 8-13-5-22"/>
+        <path d="M261 54l10-12m-2 23 15-4"/>
+        <path d="M493 183l9-12m-1 24 14-3"/>
+      </g>
+      <g fill="none" stroke="#003893" stroke-width="6" stroke-linecap="round">
+        <path d="M146 292h76m-76 16h86m-80 16h72"/>
+        <path d="M378 295h70m-70 16h78"/>
+        <path d="M244 85q14-9 26 0"/>
+      </g>
+      <g fill="none" stroke="#CE1126" stroke-width="5" stroke-linecap="round">
+        <path d="M54 54l-10-10m19-4-1-13m-18 38-13 2"/>
+        <path d="M508 46l10-9m-4 23 14 2"/>
+      </g>
+      <g fill="#fff" stroke="#000" stroke-width="3.5">
+        <circle cx="290" cy="92" r="28"/>
+        <path d="M290 92l0-16m0 16 14 8" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="290" cy="92" r="3" fill="#000"/>
+      </g>
+      <path d="M258 132q-12 9-17 23m85-24q13 10 17 22" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="footer"><span>HABLA ESPAÑOL CLUB</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+</section>
+
+<section class="slide" data-activity="1">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 1 · RELACIÓNATE · 10 MIN</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 12v68M28 30h64M60 12l-8 10m8-10 8 10M60 30 32 66h56Z"/><path d="M32 66q27 14 56 0M60 80H40m20 0h20M20 90h80"/></g><path d="M27 31q14-10 28 0m10 0q14-10 28 0" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M27 66q12 7 24 4m20-4q10 7 20 4" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Una decisión rápida</h2>
+  <p class="lead">Imagina que recibes una de estas dos ofertas. ¿Cuál elegirías hoy?</p>
+  <div class="two">
+   <div class="choice-card"><div class="label">Oferta A</div><h3>35 % más de sueldo</h3><p>Trabajarías 15 horas extra cada semana durante dos años.</p></div>
+   <div class="choice-card"><div class="label">Oferta B</div><h3>Semana laboral de 4 días</h3><p>Tu salario se reduciría un 15 %, pero tendrías un día libre adicional cada semana.</p></div>
+  </div>
+  <div class="callout"><p><strong>No calcules demasiado todavía.</strong> Elige una opción y explica tu primera reacción. También puedes responder: «Dependería de…».</p></div>
+  <div class="footer"><span>ACTIVIDAD 1 / 9</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="1">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 1 · COMPARA</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"><circle cx="47" cy="48" r="28"/><path d="M47 48V29m0 19 16 9M83 19l8-8m-2 25 12-2M14 18l-8-7m6 28-10 2"/></g><path d="M21 30q13-14 28-11" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M47 77q14 5 26-5" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>¿Qué pesa más en tu decisión?</h2>
+  <ol class="task-list">
+   <li>¿Qué cambiaría en tu vida cotidiana con cada oferta?</li>
+   <li>¿En qué etapa de la vida tendría más sentido priorizar los ingresos?</li>
+   <li>¿Qué tendría que pasar para que cambiaras de elección?</li>
+  </ol>
+  <div class="phrases"><div class="phrase">Si tuviera que elegir…</div><div class="phrase">Para mí pesa más…</div><div class="phrase">A cambio de…</div><div class="phrase">Dependería de…</div></div>
+  <div class="levels">
+   <div class="level"><b>B1</b><p>Elige y da una razón concreta.</p></div>
+   <div class="level"><b>B2</b><p>Compara ventajas y desventajas.</p></div>
+   <div class="level"><b>C1</b><p>Explica qué circunstancias podrían cambiar tu postura.</p></div>
+  </div>
+  <div class="footer"><span>ACTIVIDAD 1 / 9</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="2">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 2 · RELACIÓNATE · SHORT AUDIOVISUAL</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M45 18q-24 0-24 25v13q0 25 24 25h30q24 0 24-25V43q0-25-24-25Z"/><path d="M50 81v12m20-12v12M39 37q8-8 16 0m11 0q8-8 16 0m-32 20q15 12 30 0"/></g><path d="M26 30q13-16 29-8" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M85 14l7-9m3 17 12-2" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/><path d="M14 70l-8 6m14 3-5 9" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>¿Vivimos para trabajar?</h2>
+  <p class="lead">Vas a ver una entrevista callejera sobre salario, horas de trabajo y decisiones económicas.</p>
+  <div class="two">
+   <div class="note-card"><div class="label">Antes de reproducir</div><p>Predice qué razones pueden aparecer a favor de ganar más dinero y qué sacrificios podrían mencionarse.</p></div>
+   <div class="note-card"><div class="label">Escucha con una misión</div><p>Identifica una pregunta sobre el sueldo, otra sobre el tiempo de trabajo y una consecuencia para la vida cotidiana.</p></div>
+  </div>
+  <p class="small">Short de Filo News: «Tiempo y trabajo: ¿vivimos para trabajar? ¿Cómo se llega a fin de mes?»</p>
+  <div class="footer"><span>ACTIVIDAD 2 / 9 · ANTICIPACIÓN</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="2">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 2 · OBSERVA</p>
+  <h2>Escucha las preguntas y las respuestas</h2>
+  <div class="video-layout">
+   <div>
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/JrMzpWveTC0?controls=1&amp;disablekb=0&amp;playsinline=1&amp;rel=0" title="Tiempo y trabajo: ¿vivimos para trabajar? ¿cómo se llega a fin de mes? | Filo News Shorts" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+    <a class="video-link" href="https://www.youtube.com/shorts/JrMzpWveTC0" target="_blank" rel="noopener">Abrir el Short en YouTube ↗</a>
+   </div>
+   <div class="video-copy">
+    <div class="label">Durante la escucha</div>
+    <ol class="task-list">
+     <li>¿Qué se pregunta sobre el salario y las horas de trabajo?</li>
+     <li>¿Qué gastos o actividades aparecen como parte de las decisiones económicas?</li>
+     <li>¿Qué respuesta te parece más significativa?</li>
+    </ol>
+    <div class="callout"><p>Separa lo que la persona cuenta de lo que tú interpretas.</p></div>
+    <p class="small">Canal: Filo News · Short en español</p>
+   </div>
+  </div>
+  <div class="footer"><span>ACTIVIDAD 2 / 9 · REPRODUCCIÓN</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="2">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 2 · CONVERSA</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 28h58q12 0 12 12v23q0 12-12 12H43L28 88V75h-11q-9 0-9-12V40q0-12 9-12Z"/><path d="M47 18h56q9 0 9 10v17q0 10-9 10H83"/></g><path d="M22 42q12-8 24 0m-24 12q16-7 32 0" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M82 16l7-8m4 14 11-2" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/><path d="M98 68l8 4m-12 4 4 8" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>¿Qué nos revela esta entrevista?</h2>
+  <ol class="task-list">
+   <li>¿Qué condiciones económicas pueden limitar la posibilidad de elegir más tiempo libre?</li>
+   <li>¿Qué información necesitarías antes de recomendar una de las dos ofertas?</li>
+   <li>¿La entrevista representa todas las realidades laborales? ¿Qué voces faltan?</li>
+  </ol>
+  <div class="levels">
+   <div class="level"><b>B1</b><p>Describe una respuesta y explica por qué te llamó la atención.</p></div>
+   <div class="level"><b>B2</b><p>Compara dos situaciones y justifica tu conclusión.</p></div>
+   <div class="level"><b>C1</b><p>Evalúa los límites de una entrevista breve para representar un problema social.</p></div>
+  </div>
+  <div class="footer"><span>ACTIVIDAD 2 / 9 · INTERPRETACIÓN</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="3">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 3 · RELACIÓNATE · SHORT MUSICAL</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 69V20l43-10v49"/><ellipse cx="39" cy="74" rx="15" ry="10"/><ellipse cx="82" cy="64" rx="15" ry="10"/><path d="M50 20q18-8 43-10"/></g><path d="M57 25q13-8 27-7" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M22 22l-8-8m9 26-12 1m93-25 8-9" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/><path d="M102 48l9 2m-12 8 7 8" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Una canción para pensar el tiempo</h2>
+  <p class="lead">Vas a escuchar un fragmento de «Vivir Mi Vida», de Marc Anthony, en un Short musical.</p>
+  <div class="two">
+   <div class="note-card"><div class="label">Antes de escuchar</div><p>¿Qué relación puede existir entre disfrutar la vida, tener dinero y disponer de tiempo?</p></div>
+   <div class="note-card"><div class="label">Tu tarea</div><p>Identifica la actitud que transmite la canción y observa cómo el ritmo y el movimiento acompañan esa idea.</p></div>
+  </div>
+  <p class="small">Short musical de Mundo Guyi · «Vivir Mi Vida — Marc Anthony» · 0:37</p>
+  <div class="footer"><span>ACTIVIDAD 3 / 9 · ANTICIPACIÓN</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="3">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 3 · ESCUCHA</p>
+  <h2>¿Qué actitud transmite la canción?</h2>
+  <div class="video-layout">
+   <div>
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/WekJONw1m8o?controls=1&amp;disablekb=0&amp;playsinline=1&amp;rel=0" title="Vivir Mi Vida — Marc Anthony · Short musical de Mundo Guyi" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+    <a class="video-link" href="https://www.youtube.com/shorts/WekJONw1m8o" target="_blank" rel="noopener">Abrir el Short musical en YouTube ↗</a>
+   </div>
+   <div class="video-copy">
+    <div class="label">Mientras escuchas</div>
+    <ol class="task-list">
+     <li>¿Qué emoción o actitud reconoces?</li>
+     <li>¿Qué aporta el ritmo y el movimiento?</li>
+     <li>¿Qué idea de la vida parece destacar?</li>
+    </ol>
+    <p class="small">No necesitas recordar la letra. Concéntrate en el sentido global y en lo que transmite el fragmento.</p>
+   </div>
+  </div>
+  <div class="footer"><span>ACTIVIDAD 3 / 9 · REPRODUCCIÓN</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="3">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 3 · INTERPRETA</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 87Q48 75 28 56 10 37 25 22 41 7 60 27 79 7 95 22 110 39 92 57Z"/><path d="M60 73Q47 62 38 51 30 40 40 32 49 26 60 41 73 25 83 34 94 44 82 54Z"/></g><path d="M25 22q14-13 26-2" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/><path d="M75 83q12 7 20-1" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M59 13l4-9m7 14 8-6" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>¿Disfrutar la vida depende del dinero?</h2>
+  <ol class="task-list">
+   <li>¿Se puede valorar el tiempo libre y, al mismo tiempo, necesitar más ingresos?</li>
+   <li>¿Qué cambia cuando una persona tiene estabilidad económica?</li>
+   <li>¿La canción podría interpretarse de otra manera según la situación de quien la escucha?</li>
+  </ol>
+  <div class="phrases"><div class="phrase">Para mí pesa más…</div><div class="phrase">Dependería de…</div></div>
+  <div class="levels">
+   <div class="level"><b>B1</b><p>Explica qué significa disfrutar para ti.</p></div>
+   <div class="level"><b>B2</b><p>Relaciona la canción con una decisión concreta.</p></div>
+   <div class="level"><b>C1</b><p>Matiza el mensaje y plantea una interpretación alternativa.</p></div>
+  </div>
+  <div class="footer"><span>ACTIVIDAD 3 / 9 · INTERPRETACIÓN</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="4">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 4 · OBSERVA · JUEGO DE NEGOCIACIÓN · 10 MIN</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 10v78M38 88h44M24 29h72M60 10l-8 10m8-10 8 10M24 29 9 58h30Zm72 0L81 58h30Z"/><path d="M9 58q15 10 30 0m42 0q15 10 30 0"/></g><path d="M24 29q15-10 30 0m12 0q15-10 30 0" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M8 58q15 8 30 1m43-1q15 8 30 1" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Presupuesto de energía vital</h2>
+  <p class="lead">Tienes 100 puntos para elegir beneficios laborales. Puedes seleccionar un máximo de dos opciones.</p>
+  <p class="small">Cada beneficio tiene una concesión. Lee las condiciones antes de elegir.</p>
+  <div class="budget-grid" id="budget-grid">
+   <label class="budget-option"><input type="checkbox" data-cost="60" data-name="Aumento salarial del 40 %"><span><strong>Aumento salarial del 40 %</strong><small>Exige disponibilidad fuera del horario habitual.</small><span class="cost">60 puntos</span></span></label>
+   <label class="budget-option"><input type="checkbox" data-cost="55" data-name="Semana laboral de 4 días"><span><strong>Semana laboral de 4 días</strong><small>Implica una reducción salarial del 15 %.</small><span class="cost">55 puntos</span></span></label>
+   <label class="budget-option"><input type="checkbox" data-cost="50" data-name="Trabajo 100 % remoto sin horarios fijos"><span><strong>Trabajo 100 % remoto sin horarios fijos</strong><small>Menos contacto presencial y menos eventos con el equipo.</small><span class="cost">50 puntos</span></span></label>
+   <label class="budget-option"><input type="checkbox" data-cost="45" data-name="Seis semanas de vacaciones pagadas"><span><strong>Seis semanas de vacaciones pagadas</strong><small>Hay picos de presión muy altos en temporada alta.</small><span class="cost">45 puntos</span></span></label>
+   <label class="budget-option"><input type="checkbox" data-cost="40" data-name="Bono anual alto por metas"><span><strong>Bono anual alto por metas</strong><small>El ingreso es variable y no está garantizado.</small><span class="cost">40 puntos</span></span></label>
+   <label class="budget-option"><input type="checkbox" data-cost="45" data-name="Jornada de 8 horas y desconexión total"><span><strong>Jornada de 8 horas y desconexión total</strong><small>Menor proyección de ascenso a corto plazo.</small><span class="cost">45 puntos</span></span></label>
+  </div>
+  <div class="budget-status" id="budget-status" aria-live="polite"><strong>Tu presupuesto: 100 puntos.</strong> Selecciona hasta dos beneficios para construir tu paquete.</div>
+  <div class="footer"><span>ACTIVIDAD 4 / 9 · SELECCIÓN Y RESTRICCIONES</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="4">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 4 · DEFIENDE Y NEGOCIA</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19h74v63H23Z"/><path d="M36 34h48m-48 14h38m-38 14h46"/><path d="M17 19q-7-7-2-14m89 14q7-7 2-14M48 87q12 7 24 0"/></g><path d="M25 20q15-10 29-2" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M88 84l8 7m-1-13 9 2" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/><path d="M12 48l-8 2m13 8-8 6" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Defiende lo que elegiste</h2>
+  <ol class="task-list">
+   <li>¿Por qué seleccionaste esas opciones?</li>
+   <li>¿Qué tuviste que descartar y por qué?</li>
+   <li>¿Qué concesión aceptarías y cuál no negociarías?</li>
+  </ol>
+  <div class="callout"><p><strong>Imprevisto:</strong> te ofrecen un proyecto internacional de seis meses y recibes 20 puntos extra, pero debes renunciar a las seis semanas de vacaciones pagadas. ¿Renegocias tu paquete?</p></div>
+  <div class="phrases"><div class="phrase">A cambio de…, aceptaría…</div><div class="phrase">Para mí pesa más…</div></div>
+  <p class="small">B1: explica tu elección. B2: defiende una renuncia. C1: anticipa una consecuencia que no aparece en la oferta.</p>
+  <div class="footer"><span>ACTIVIDAD 4 / 9 · ACUERDO Y RENUNCIA</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="5">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 5 · OBSERVA · LECTURA · 10 MIN</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20q23-10 47 4v61Q36 69 13 82Z"/><path d="M107 20Q84 10 60 24v61q24-16 47-3Z"/><path d="M60 24v61M23 36q17-7 28 1m-28 12q17-7 28 1m20-13q16-7 28 0m-28 12q16-7 28 0"/></g><path d="M14 20q23-10 43 3" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M82 15q12-5 22 1" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/><path d="M60 88q8 6 16 0" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Dos prioridades, dos contextos</h2>
+  <div class="reading">
+   <p>Laura tiene 26 años y una deuda educativa. Recibe una oferta que paga un 35 % más. Sabe que tendría que trabajar más horas durante dos años, pero piensa que ese esfuerzo podría ayudarle a pagar la deuda y ahorrar.</p>
+   <p>Andrés tiene 45 años, gana bien y coordina un equipo. Después de meses de jornadas largas, está dispuesto a renunciar a parte de su salario por una semana laboral de cuatro días.</p>
+   <p>La dirección propone una tercera vía: evaluar los resultados y no solo las horas de presencia. La idea suena atractiva, pero no todos los empleos permiten trabajar a cualquier hora o producir lo mismo en menos tiempo. Una persona que atiende pacientes, conduce un autobús o trabaja por turnos tiene límites distintos.</p>
+   <p>El dinero importa. También importan las condiciones desde las que cada persona puede elegir.</p>
+  </div>
+  <p class="small">Texto elaborado para esta clase a partir de las situaciones y los argumentos del tema.</p>
+  <div class="footer"><span>ACTIVIDAD 5 / 9 · LECTURA CON PROPÓSITO</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="5">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 5 · INTERPRETA</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="47" cy="42" r="25"/><path d="M65 60l27 27m-49-47q8-9 17 0m-16 13q10 9 20 0"/></g><path d="M31 23q15-12 29-2" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M91 18l8-7m1 18 12-2" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/><path d="M14 77l-8 5m14 3-3 8" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Lee entre líneas</h2>
+  <ol class="task-list">
+   <li>¿Qué gana y qué sacrifica Laura? ¿Qué gana y qué sacrifica Andrés?</li>
+   <li>¿Por qué la misma oferta puede ser razonable para una persona y poco atractiva para otra?</li>
+   <li>¿Qué supuesto hay detrás de la propuesta de medir resultados y no horas?</li>
+   <li>¿Qué información te falta para aconsejar a cada persona?</li>
+  </ol>
+  <div class="levels">
+   <div class="level"><b>B1</b><p>Compara las dos situaciones con dos diferencias.</p></div>
+   <div class="level"><b>B2</b><p>Justifica qué opción puede tener más sentido en cada caso.</p></div>
+   <div class="level"><b>C1</b><p>Cuestiona la propuesta de la dirección y plantea una excepción.</p></div>
+  </div>
+  <div class="footer"><span>ACTIVIDAD 5 / 9 · INFERENCIA Y CONTEXTO</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="6">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 6 · OBSERVA · CAMBIO DE ZAPATOS · 10 MIN</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 81q12-22 31-22 15 0 20 13l7 9Z"/><path d="M62 81q8-24 27-24 15 0 20 24Z"/><path d="M30 51q-8-16 6-27 14-9 26 4 10 16-5 28-17 8-27-5Z"/><path d="M73 49q-6-16 8-25 16-8 26 7 8 15-8 25-17 6-26-7Z"/></g><path d="M23 69q13-11 26-6m30 5q14-12 27-5" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M51 20l7-9m45 12 9-7" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/><path d="M14 42l-8-2m95 49 10 4" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Cuatro personas, cuatro prioridades</h2>
+  <div class="four">
+   <div class="profile"><div class="label">Perfil A</div><h3>26 años</h3><p>Profesional con deudas educativas que quiere capitalizarse rápido.</p></div>
+   <div class="profile"><div class="label">Perfil B</div><h3>45 años</h3><p>Directivo con buen sueldo que necesita reducir una carga laboral muy alta.</p></div>
+   <div class="profile"><div class="label">Perfil C</div><h3>Fundador</h3><p>Dirige una empresa pequeña en crecimiento y todavía no delega tareas.</p></div>
+   <div class="profile"><div class="label">Perfil D</div><h3>Independiente</h3><p>Prioriza viajar y tener flexibilidad geográfica antes que ahorrar más.</p></div>
+  </div>
+  <div class="callout"><p>Elige un perfil distinto al tuyo. Defiende sus prioridades como si fueran propias.</p></div>
+  <div class="footer"><span>ACTIVIDAD 6 / 9 · PERSPECTIVAS</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="6">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 6 · NEGOCIA</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 56l20-20q8-7 16 1l11 11 10-10q8-7 15 0l18 18-23 24-19-17-12 11-17-14-11 10Z"/><path d="M35 36l-8-8m48 10 9-10m-43 38 13-13m-1 26 13-13m-1 24 12-12"/></g><path d="M13 55l8-8m81 10 8-8" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M58 16l7-9m7 13 12-2" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/><path d="M12 85l-8 4m101-4 9 3" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Dos rondas de negociación</h2>
+  <div class="two">
+   <div class="note-card"><div class="label">Ronda 1 · Recursos humanos</div><p>Una persona asume el perfil B y negocia una reducción de jornada o mayor flexibilidad sin perder relevancia en la empresa.</p><p class="small">Debe explicar qué está dispuesta a ceder.</p></div>
+   <div class="note-card"><div class="label">Ronda 2 · Consejo entre colegas</div><p>Los perfiles A y C debaten si aceptar un 35 % más de sueldo a cambio de trabajar 15 horas extra cada semana durante dos años.</p><p class="small">Cada persona debe plantear una objeción y una alternativa.</p></div>
+  </div>
+  <div class="phrases"><div class="phrase">A cambio de…, podría…</div><div class="phrase">Para mí pesa más…</div></div>
+  <p class="small">Si trabajas con una sola persona, la otra postura la representa tu interlocutora.</p>
+  <div class="footer"><span>ACTIVIDAD 6 / 9 · ROLEPLAY CON CONCESIONES</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="7">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 7 · LÁNZATE · DETECTIVES DE CONTRADICCIONES · 10 MIN</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 16h86v62H17Z"/><path d="M29 33h59m-59 15h48m-48 15h55"/><path d="M82 72l12 13 19-26"/></g><path d="M20 16q20-10 37-2" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M90 24l8-7m-1 18 11-1" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/><path d="M14 89l-8 3m15 1-3 7" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Detecta las contradicciones</h2>
+  <div class="three">
+   <div class="policy"><div class="label">Propuesta A</div><p>«El viernes es libre para todos. Solo pedimos que estés disponible por si surge algo».</p></div>
+   <div class="policy"><div class="label">Propuesta B</div><p>«Evaluamos por resultados. Para ascender, cuenta mucho quedarse más horas en la oficina».</p></div>
+   <div class="policy"><div class="label">Propuesta C</div><p>«Tienes horario flexible: puedes empezar cuando quieras. La reunión obligatoria es a las 7:00 a. m.».</p></div>
+  </div>
+  <div class="callout"><p><strong>Encuentra el problema:</strong> ¿qué promete cada propuesta y qué condición la contradice?</p></div>
+  <div class="footer"><span>ACTIVIDAD 7 / 9 · DETECCIÓN Y ANÁLISIS</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="7">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 7 · REPARA LA PROPUESTA</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20h56q12 0 12 12v30q0 12-12 12H49L30 90V74H24q-12 0-12-12V32q0-12 12-12Z"/><path d="M38 39h39m-39 15h28"/></g><path d="M25 20q14-11 27-3" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M84 15l7-8m4 17 11-2" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/><path d="M14 84l-8 5m19 0-3 8" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Elige una y hazla coherente</h2>
+  <p>Selecciona una propuesta. Reescríbela para que la promesa y las condiciones puedan cumplirse al mismo tiempo.</p>
+  <div class="detective-options" id="detective-options">
+   <button type="button" data-choice="A" aria-pressed="false">A · Viernes libre, pero con disponibilidad permanente.</button>
+   <button type="button" data-choice="B" aria-pressed="false">B · Ascensos por resultados y por horas de presencia.</button>
+   <button type="button" data-choice="C" aria-pressed="false">C · Horario flexible con reuniones a las 7:00 a. m.</button>
+  </div>
+  <div class="reveal" id="detective-reveal" aria-live="polite">Elige una propuesta para ver una pregunta que te ayude a revisarla.</div>
+  <div class="callout"><p>Tu versión debe incluir una condición comprobable: horario de disponibilidad, sistema de turnos, criterios de evaluación o periodo de prueba.</p></div>
+  <p class="small">Humor con una condición real: un día libre pierde parte de su valor si tienes que estar pendiente del teléfono todo el tiempo.</p>
+  <div class="footer"><span>ACTIVIDAD 7 / 9 · REFORMULACIÓN</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="8">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 8 · LÁNZATE · ESCRITURA BREVE · 10 MIN</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 78l7-23L81 4q7-6 14 1l9 9q6 7 0 13L53 78Z"/><path d="M30 55l23 23m28-74 22 23M23 78l20-6"/></g><path d="M82 6l21 21" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/><path d="M21 52l-8-7m16-2 1-10" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M61 12l4-9m8 13 9-5" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Escribe una propuesta concreta</h2>
+  <p class="lead">Imagina que quieres negociar una condición laboral. Escribe un mensaje breve para tu responsable.</p>
+  <div class="two">
+   <div class="note-card"><div class="label">Elige una petición</div><p>Una semana de cuatro días · Horario fijo · Más días remotos · Aumento salarial con condiciones claras.</p></div>
+   <div class="note-card"><div class="label">Tu mensaje necesita</div><p>Una prioridad, una razón, una concesión posible y una propuesta concreta.</p></div>
+  </div>
+  <p class="small">Escribe entre 40 y 80 palabras, en 3–6 frases. No necesitas un texto largo.</p>
+  <textarea id="draft" placeholder="Hola, me gustaría proponer..."></textarea>
+  <div class="word-count" id="word-count" aria-live="polite">0 palabras</div>
+  <button class="action-btn" type="button" id="copy-draft">Copiar mi mensaje</button>
+  <div class="footer"><span>ACTIVIDAD 8 / 9 · PRODUCCIÓN ESCRITA</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="8">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 8 · REVISA Y COMPARTE</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="18" width="90" height="64" rx="8"/><path d="M18 26l42 33 42-33M18 77l29-25m55 25L73 52"/></g><path d="M18 19q20-10 38 2" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M88 13l8-8m1 17 12-1" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/><path d="M11 88l-7 4m17 0-2 7" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Comprueba si tu propuesta se entiende</h2>
+  <div class="levels">
+   <div class="level"><b>B1</b><p>La petición y la razón aparecen con claridad.</p></div>
+   <div class="level"><b>B2</b><p>Explicas el intercambio y propones una condición.</p></div>
+   <div class="level"><b>C1</b><p>Anticipas una objeción y añades un criterio para evaluar el acuerdo.</p></div>
+  </div>
+  <div class="phrases"><div class="phrase">Me gustaría proponer…</div><div class="phrase">Para mí pesa más…</div><div class="phrase">A cambio de…, podría…</div><div class="phrase">Dependería de que…</div></div>
+  <div class="callout"><p>Lee tu mensaje en voz alta. La otra persona debe hacerte una pregunta antes de responder si aceptaría la propuesta.</p></div>
+  <div class="footer"><span>ACTIVIDAD 8 / 9 · REVISIÓN ORAL</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="9">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 9 · LÁNZATE · VOTACIÓN CON CAMBIO DE OPINIÓN · 10 MIN</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 25h38q12 0 12 12v16q0 12-12 12H42L27 79V65h-10q-12 0-12-12V37q0-12 12-12Z"/><path d="M67 18h35q12 0 12 12v16q0 12-12 12H92L78 70V58H67"/></g><path d="M19 39q11-8 22 0m-22 10q14-7 27 0" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M81 31q9-7 18 0m-18 9q10-7 20 0" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/><path d="M13 11l7-7m-1 17 11-2m74 57 8 5" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Vuelve a elegir</h2>
+  <p class="lead">Después de escuchar, leer y negociar, ¿qué pesa más en tu decisión ahora?</p>
+  <div class="vote-row" id="final-vote">
+   <button type="button" data-vote="Más dinero" aria-pressed="false">Más dinero</button>
+   <button type="button" data-vote="Más tiempo libre" aria-pressed="false">Más tiempo libre</button>
+   <button type="button" data-vote="Depende de las condiciones" aria-pressed="false">Depende de las condiciones</button>
+  </div>
+  <div class="vote-result" id="vote-result" aria-live="polite">Selecciona una opción. Después explica qué argumento influyó en tu decisión.</div>
+  <div class="callout"><p>Si cambiaste de opinión, explica qué información te hizo cambiar. Si mantuviste tu postura, di qué condición podría hacerte reconsiderarla.</p></div>
+  <div class="footer"><span>ACTIVIDAD 9 / 9 · DECISIÓN FINAL</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+<section class="slide" data-activity="9">
+ <div class="slide-inner">
+  <p class="kicker">ACTIVIDAD 9 · CIERRE</p>
+  <div class="art"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 12v72m-22 0h44M60 12l-8 10m8-10 8 10"/><path d="M60 31q-22-17-33 0-9 14 8 25 12 7 25-1 13 8 25 1 17-11 8-25-11-17-33 0Z"/><path d="M48 61l9 9 18-22"/></g><path d="M29 31q12-14 24-3" fill="none" stroke="#003893" stroke-width="4" stroke-linecap="round"/><path d="M81 18l8-8m2 17 12-2" fill="none" stroke="#FCD116" stroke-width="4" stroke-linecap="round"/><path d="M13 77l-8 5m18 1-2 9" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <h2>Una idea que te llevas</h2>
+  <p class="lead">Completa una de estas frases y compártela con el grupo.</p>
+  <div class="phrases"><div class="phrase">Hoy me di cuenta de que…</div><div class="phrase">Si tuviera que elegir…</div><div class="phrase">Para mí pesa más…</div><div class="phrase">Mi decisión dependería de…</div></div>
+  <div class="callout"><p>Escucha una idea distinta a la tuya y responde con una pregunta genuina. No hace falta llegar a un acuerdo para comprender otra perspectiva.</p></div>
+  <p class="cover-sign">UNIDOS POR EL ESPAÑOL</p>
+  <div class="footer"><span>HABLA ESPAÑOL CLUB</span><a href="https://hablaespanol.club/" target="_blank" rel="noopener">hablaespanol.club</a></div>
+ </div>
+</section>
+
+</main>
+<div class="controls" aria-label="Controles de presentación">
+ <button id="home" type="button" aria-label="Volver a la portada">⌂</button>
+ <button id="prev" type="button" aria-label="Diapositiva anterior">←</button>
+ <span class="count" id="count" aria-live="polite">01 / 21</span>
+ <button id="next" class="next" type="button" aria-label="Siguiente diapositiva">→</button>
+ <button id="full" type="button" aria-label="Pantalla completa">⛶</button>
+</div>
+</div>
+<script>
+(function(){
+'use strict';
+const slides=Array.from(document.querySelectorAll('.slide'));
+const count=document.getElementById('count');
+const header=document.querySelector('.head');
+const prev=document.getElementById('prev');
+const next=document.getElementById('next');
+const home=document.getElementById('home');
+const full=document.getElementById('full');
+let current=0;
+let lastScroll=0;
+const mobile=()=>window.matchMedia('(max-width:760px)').matches;
+function activityLabel(slide){
+ const value=Number(slide.getAttribute('data-activity')||0);
+ return value ? 'ACTIVIDAD '+value+' / 9' : 'PORTADA';
+}
+function show(index){
+ current=Math.max(0,Math.min(slides.length-1,index));
+ slides.forEach((slide,i)=>slide.classList.toggle('active',i===current));
+ count.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ prev.disabled=current===0;
+ next.disabled=current===slides.length-1;
+ header.classList.remove('is-hidden');
+ lastScroll=0;
+ if(mobile()){
+   slides[current].scrollIntoView({behavior:'smooth',block:'start'});
+ }else{
+   slides[current].scrollTop=0;
+ }
+}
+slides.forEach(slide=>slide.addEventListener('scroll',()=>{
+ if(mobile())return;
+ const y=slide.scrollTop;
+ if(y<24)header.classList.remove('is-hidden');
+ else if(y>lastScroll+3)header.classList.add('is-hidden');
+ else if(y<lastScroll-3)header.classList.remove('is-hidden');
+ lastScroll=y;
+},{passive:true}));
+document.addEventListener('pointermove',e=>{
+ if(!mobile()&&e.clientY<65)header.classList.remove('is-hidden');
+});
+home.addEventListener('click',()=>show(0));
+prev.addEventListener('click',()=>show(current-1));
+next.addEventListener('click',()=>show(current+1));
+full.addEventListener('click',async()=>{
+ try{
+  if(!document.fullscreenElement)await document.documentElement.requestFullscreen();
+  else await document.exitFullscreen();
+ }catch(error){
+  full.textContent='⛶';
+  full.title='El navegador no permitió activar pantalla completa';
+ }
+});
+document.addEventListener('keydown',event=>{
+ const tag=(event.target&&event.target.tagName||'').toLowerCase();
+ if(tag==='textarea'||tag==='input')return;
+ if(['ArrowRight','PageDown'].includes(event.key)){event.preventDefault();show(current+1);}
+ if(['ArrowLeft','PageUp'].includes(event.key)){event.preventDefault();show(current-1);}
+ if(event.key==='Home'){event.preventDefault();show(0);}
+ if(event.key==='End'){event.preventDefault();show(slides.length-1);}
+});
+window.addEventListener('resize',()=>{
+ if(!mobile())slides.forEach((slide,i)=>slide.classList.toggle('active',i===current));
+});
+const budgetInputs=Array.from(document.querySelectorAll('#budget-grid input'));
+const budgetStatus=document.getElementById('budget-status');
+function updateBudget(changed){
+ let selected=budgetInputs.filter(input=>input.checked);
+ const total=selected.reduce((sum,input)=>sum+Number(input.dataset.cost),0);
+ if(selected.length>2||total>100){
+  changed.checked=false;
+  selected=budgetInputs.filter(input=>input.checked);
+ }
+ const finalTotal=selected.reduce((sum,input)=>sum+Number(input.dataset.cost),0);
+ const names=selected.map(input=>input.dataset.name);
+ budgetInputs.forEach(input=>{
+  const isSelected=input.checked;
+  const otherCount=selected.length;
+  const otherTotal=finalTotal+(isSelected?-Number(input.dataset.cost):Number(input.dataset.cost));
+  input.disabled=!isSelected&&(otherCount>=2||otherTotal>100);
+ });
+ if(names.length===0){
+  budgetStatus.innerHTML='<strong>Tu presupuesto: 100 puntos.</strong> Selecciona hasta dos beneficios para construir tu paquete.';
+ }else{
+  budgetStatus.innerHTML='<strong>Paquete: '+finalTotal+' / 100 puntos.</strong> Te quedan '+(100-finalTotal)+' puntos. Has elegido: '+names.join(' + ')+'. ¿Qué has tenido que descartar?';
+ }
+ if(selected.length>=2)budgetStatus.innerHTML+=' No puedes añadir una tercera opción.';
+}
+budgetInputs.forEach(input=>input.addEventListener('change',()=>updateBudget(input)));
+const detectiveMessages={
+ A:'Pregunta clave: ¿en qué horario y bajo qué criterio se considera una urgencia? Propón una guardia rotativa o una desconexión real.',
+ B:'Pregunta clave: ¿qué resultados se evalúan y cómo se evita premiar solo la permanencia física? Propón criterios medibles.',
+ C:'Pregunta clave: ¿quién define la flexibilidad y con cuánta anticipación se fijan las reuniones? Propón franjas acordadas.'
+};
+document.querySelectorAll('#detective-options button').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('#detective-options button').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+  document.getElementById('detective-reveal').textContent=detectiveMessages[button.dataset.choice];
+ });
+});
+const draft=document.getElementById('draft');
+const wordCount=document.getElementById('word-count');
+function updateWordCount(){
+ const value=draft.value.trim();
+ const count=value?value.split(/\s+/).length:0;
+ wordCount.textContent=count+' palabras';
+}
+draft.addEventListener('input',updateWordCount);
+document.getElementById('copy-draft').addEventListener('click',async()=>{
+ const value=draft.value.trim();
+ if(!value){wordCount.textContent='Escribe tu mensaje antes de copiarlo.';return;}
+ try{
+  await navigator.clipboard.writeText(value);
+  wordCount.textContent='Mensaje copiado · '+value.split(/\s+/).length+' palabras';
+ }catch(error){
+  draft.focus();draft.select();
+  wordCount.textContent='Selecciona el texto y cópialo con el teclado.';
+ }
+});
+document.querySelectorAll('#final-vote button').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('#final-vote button').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+  document.getElementById('vote-result').textContent='Tu elección ahora: '+button.dataset.vote+'. Explica qué argumento, condición o experiencia influyó en tu decisión.';
+ });
+});
+show(0);
+})();
+</script>
+</body>
+</html>
